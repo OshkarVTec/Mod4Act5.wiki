@@ -1,0 +1,1 @@
+El presente proyecto consiste en un juego en el que al hacer clic en un personaje éste da una vuelta de 360°. El objetivo de la actividad es implementar el uso de movimiento en una aplicación, reproducción de sonido y creación de accesos directos que ejecutan código desde el escritorio.
