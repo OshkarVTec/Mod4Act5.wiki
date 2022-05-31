@@ -1,0 +1,1 @@
+El programa funciona correctamente y como se esperaba. Esta actividad funciona para aprender a utilizar la librería pygame, así como para familizarizarse con el uso de sonido en python.
