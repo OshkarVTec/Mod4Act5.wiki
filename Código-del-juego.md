@@ -35,7 +35,8 @@ En esta sección se indican los directorios de los elementos gráficos.
 main_dir = os.path.split(os.path.abspath(__file__))[0]
 data_dir = os.path.join(main_dir, '/home/drigor130/Descargas/Act5Mod4')
 ```
-
+Posteriormente se crean los recursos gráficos.
+```py 
 #functions to create our resources
 def load_image(name, colorkey=None):
     fullname = os.path.join(data_dir, name)
@@ -50,7 +51,9 @@ def load_image(name, colorkey=None):
             colorkey = image.get_at((0,0))
         image.set_colorkey(colorkey, RLEACCEL)
     return image, image.get_rect()
-
+```
+Se crean las clases para los objetos del juego. La clase Fist corresponde a la espada y la clase Chimp corresponde al Pacman. Las clases incluyen sus propios métodos para poder moverse y actualizarse cada vez que se les realiza un cambio.
+```py
 #classes for our game objects
 class Fist(pygame.sprite.Sprite):
     """moves a clenched fist on the screen, following the mouse"""
@@ -127,8 +130,9 @@ class Chimp(pygame.sprite.Sprite):
         if not self.dizzy:
             self.dizzy = 1
             self.original = self.image
-
-
+```
+La parte final del código corresponde a la función principal. Ésta se ejecuta cuando inicia el programa. Las primeras líneas configuran los objetos y los elementos gráficos del juego. 
+```py
 def main():
     """this function is called when the program starts.
        it initializes everything it needs, then runs in
@@ -165,7 +169,9 @@ def main():
     chimp = Chimp()
     fist = Fist()
     allsprites = pygame.sprite.RenderPlain((fist, chimp))
-
+```
+Posteriormente, se crea un ciclo infinito en el que se uitiliza la función pygame.event, que maneja los inputs del mouse y llama a las respectivas funciones para cada acción, además de reproducir el sonido.
+```py
 
 #Main Loop
     going = True
@@ -197,8 +203,5 @@ def main():
     pygame.quit()
 
 #Game Over
+```
 
-
-#this calls the 'main' function when this script is executed
-if __name__ == '__main__':
-    main()
